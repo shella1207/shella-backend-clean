@@ -1,0 +1,71 @@
+.inputDnD-1 {
+    position: relative;
+    outline: none;
+    cursor: pointer;
+    border-radius: 10px;
+    height: 81px;
+    width: 144px;
+    background: rgba(240, 240, 240, 0.3) !important;
+}
+
+.inputDnD-1:before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inline-size: 100%;
+    min-block-size: 100%;
+    line-height: 2em;
+    opacity: 1;
+    visibility: visible;
+    text-align: center;
+    border: 1px dashed currentColor;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    overflow: visible;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+}
+
+.inputDnD-1:hover:before {
+    border-style: solid;
+}
+
+.close-button {
+    position: absolute;
+    top: 5px;
+    inset-inline-end: 5px;
+    width: 20px;
+    height: 20px;
+    overflow: hidden;
+    border-radius: 5px;
+    box-shadow: 0px 0px 1px rgba(240, 240, 240, 1);
+    display: flex;
+    background: rgba(200, 200, 200, 0.5);
+    cursor: pointer;
+}
+.close-button:hover {
+    background: rgba(250, 250, 250, 0.5);
+    color: red;
+}
+.close-button .material-symbols-outlined {
+    font-size: 16px !important;
+}
+
+.sub-page {
+    padding: 5px 10px;
+    border: 1px solid var(--primary);
+    background: white;
+    border-radius: 5px;
+    color: var(--primary);
+    cursor: pointer;
+}
+.sub-page.selected-page-tab {
+    background: var(--primary);
+    color: white;
+}
+
+.default-form1 {
+    padding-top: 30px !important;
+    padding-bottom: 30px !important;
+}

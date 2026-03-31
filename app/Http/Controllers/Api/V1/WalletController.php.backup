@@ -1,0 +1,127 @@
+<?php
+
+namespace App\Http\Controllers\Api\V1;
+
+use App\Http\Controllers\Controller;
+use App\Models\WalletTransaction;
+use App\Models\WalletBonus;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+
+class WalletController extends Controller
+{
+    /**
+     * Get wallet transactions
+     * 
+     * GET /api/v1/customer/wallet/transactions
+     * 
+     * @param Request $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function transactions(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'limit' => 'required|integer|min:1|max:100',
+            'offset' => 'required|integer|min:0',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'errors' => $validator->errors()->map(function($errors) {
+                    return ['code' => 'validation', 'message' => $errors[0]];
+                })->values()->toArray()
+            ], 403);
+        }
+
+        // Convert offset to page number (offset starts at 0, page starts at 1)
+        // If offset=0, page=1; if offset=10 and limit=10, page=2
+        $page = floor($request->offset / $request->limit) + 1;
+        
+        $paginator = WalletTransaction::where('user_id', $request->user()->id)
+            ->latest()
+            ->paginate($request->limit, ['*'], 'page', $page);
+
+        $data = [
+            'total_size' => $paginator->total(),
+            'limit' => (int)$request->limit,
+            'offset' => (int)$request->offset,
+            'data' => $paginator->items()
+        ];
+
+        return response()->json($data, 200);
+    }
+
+    /**
+     * Get wallet bonuses
+     * 
+     * GET /api/v1/customer/wallet/bonuses
+     * 
+     * @param Request $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function bonuses(Request $request)
+    {
+        $bonuses = WalletBonus::active()
+            ->running()
+            ->orderBy('minimum_add_amount', 'asc')
+            ->get();
+
+        $data = [
+            'total_size' => $bonuses->count(),
+            'data' => $bonuses
+        ];
+
+        return response()->json($data, 200);
+    }
+
+    /**
+     * Add fund to wallet
+     * 
+     * POST /api/v1/customer/wallet/add-fund
+     * 
+     * @param Request $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function addFund(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'amount' => 'required|numeric|min:0.01',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'errors' => $validator->errors()->map(function($errors) {
+                    return ['code' => 'validation', 'message' => $errors[0]];
+                })->values()->toArray()
+            ], 403);
+        }
+
+        try {
+            $wallet_transaction = \App\CentralLogics\CustomerLogic::create_wallet_transaction(
+                $request->user()->id,
+                $request->amount,
+                'add_fund',
+                null
+            );
+
+            if ($wallet_transaction) {
+                return response()->json([
+                    'message' => translate('messages.fund_added_successfully'),
+                    'transaction' => $wallet_transaction
+                ], 200);
+            }
+
+            return response()->json([
+                'errors' => [
+                    ['code' => 'failed', 'message' => translate('messages.failed_to_create_transaction')]
+                ]
+            ], 400);
+        } catch (\Exception $ex) {
+            return response()->json([
+                'errors' => [
+                    ['code' => 'error', 'message' => $ex->getMessage()]
+                ]
+            ], 500);
+        }
+    }
+}

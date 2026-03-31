@@ -1,0 +1,22 @@
+{
+  "title": "Privacy Policy",
+  "intro": "In the era of financial technology (FinTech), smartphone applications have become an innovative means of providing financial services to customers efficiently and easily. To ensure these services are delivered securely and in an organized manner, these applications require customers to submit a declaration that outlines their responsibilities and rights, and regulates how their personal data is handled. In this context, we will conduct a detailed academic study on customer declarations in financial services applications, focusing on legal and ethical aspects.",
+  "declarationStructure": "The customer declaration in financial services applications consists of a set of terms that define the customer's obligations and regulate their relationship with the service provider. In the mentioned case, the customer declaration includes the following points:",
+  "points": {
+    "dataAccuracy": "• Data accuracy confirmation: The customer confirms the accuracy and validity of the data and information provided to the Shlahl application.",
+    "inquiryPermission": "• Permission to inquire: The customer agrees to allow the Shlahl application to inquire about their personal and financial data from relevant government entities and other companies.",
+    "customerDefinition": "• Customer: The term 'you' or 'your' in the document refers to any individual who accesses or uses Shlahl's commercial services.",
+    "legalCompliance": "• Legal compliance: The customer confirms that all provided data and information comply with the regulations and instructions applicable in the Kingdom of Saudi Arabia.",
+    "accountCreation": "• Account creation: The customer authorizes the Shlahl application to collect and update the necessary information to establish their account with the application.",
+    "informationDisclosure": "• Information disclosure: The customer agrees that Shlahl may disclose their personal information to any government entity that requests to review it.",
+    "legalAspects": "The customer declaration raises several important legal aspects, including:",
+    "dataProtection": "• Personal data protection: Shlahl must comply with personal data protection regulations in the Kingdom of Saudi Arabia and ensure that customer data is not used for unlawful purposes.",
+    "informedConsent": "• Informed consent: The application must obtain informed consent from the customer before collecting and using their personal data, and this consent must be explicit, clear, and specific.",
+    "transparency": "• Transparency and disclosure: The application must be transparent with the customer about how their personal data is collected, used, and shared, and must disclose all purposes for which the data will be used.",
+    "cybersecurity": "• Cybersecurity: The application must take necessary measures to protect customer data from hacking, theft, and misuse.",
+    "ethicalAspects": "In addition to legal aspects, the customer declaration raises several important ethical considerations, including:",
+    "privacyRespect": "• Respect for customer privacy: Shlahl must respect customer privacy and not disclose their personal information except within the narrow limits permitted by law.",
+    "socialResponsibility": "• Social responsibility: The application must recognize its social responsibility in protecting customer data and not causing any harm to them.",
+    "trust": "• Trust and credibility: The application must build a relationship of trust and credibility with its customers by handling their personal data transparently and responsibly."
+  }
+}

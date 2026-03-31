@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Helpers;
+
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+use App\Models\Order;
+
+class ApiOrderCreate
+{
+    public static function sendOrderToExternalAPI(Order $order)
+    {
+        $apiUrl = "https://demo-apitawseel.naql.sa/api/Order/create";
+
+        // Prepare the request payload
+        $payload = [
+            "credential" => [
+                "companyName" => "testApp",
+                "password" => "testPassword"
+            ],
+            "order" => [
+                "orderNumber" => $order->detail->order_id,
+                "authorityId" => "NV25GlPuOnQ=", // Update with actual authority ID
+                "deliveryTime" => now()->toIso8601String(),
+                "regionId" => "NV25GlPuOnQ=", // Update if needed
+                "cityId" => "NV25GlPuOnQ=", // Update if needed
+                "coordinates" => $order->coordinates ?? "24.7842, 46.6453",
+                "storetName" => $order->store->name ?? "Halol",
+                "storeLocation" => $order->store->location ?? "24.751433, 46.740517",
+                "categoryId" => "NV25GlPuOnQ=", // Update with actual category ID
+                "orderDate" => $order->created_at->toIso8601String(),
+                "recipientMobileNumber" => $order->recipient_mobile_number ?? "966555555555"
+            ]
+        ];
+
+        // Send POST request
+        $response = Http::post($apiUrl, $payload);
+
+        // Log response for debugging
+        Log::info("API Response: ", [$response->json()]);
+
+        return $response->json(); // Return response in case it needs to be used
+    }
+}

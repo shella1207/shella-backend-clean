@@ -1,0 +1,13 @@
+{
+    "name": "QidhaWallet",
+    "alias": "qidhawallet",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\QidhaWallet\\Providers\\QidhaWalletServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

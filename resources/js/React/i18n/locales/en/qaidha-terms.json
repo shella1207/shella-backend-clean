@@ -1,0 +1,29 @@
+{
+  "title": "Qaidha Terms",
+  "intro": "Amid rapid economic changes and increasing financial pressures on individuals, it has become necessary to reconsider traditional consumption systems and find innovative solutions that help achieve financial balance and effectively meet basic needs. Short-term financing represents one of the most important tools that contribute to achieving this goal, as it provides individuals with greater flexibility in managing their financial affairs and effectively planning their budget. The 'Shlahl' application is an effective tool for those who wish to make a change in their consumption system and achieve their financial goals. By providing simple and flexible short-term financing, the application helps empower individuals to effectively manage their financial affairs and achieve financial stability. This model emphasizes the importance of financial technology in developing innovative solutions that meet consumer needs and contribute to improving their quality of life.",
+  "benefitsTitle": "Financing benefits in Shlahl app",
+  "benefits": {
+    "sharia": "• Compliant with Islamic Sharia provisions",
+    "flexible": "• Revolving financing with easy repayment",
+    "zeroProfit": "• Zero profit margin",
+    "instantRenewal": "• Financing renewal in wallet within seconds of repayment"
+  },
+  "conditionsTitle": "Financing conditions in Shlahl app",
+  "conditions": {
+    "employment": "• The applicant must be employed, with a minimum of 3 months of service for government sector employees or 6 months for private sector employees",
+    "salary": "• Minimum monthly salary of 4,000 Saudi Riyals for private and government sector employees, and 6,000 Saudi Riyals for military sector employees",
+    "age": "• The applicant must be between 23 and 60 years old, and of full legal capacity",
+    "nationality": "• The applicant must be of Saudi nationality"
+  },
+  "dueDatesTitle": "Due dates",
+  "dueDates": {
+    "repayment": "• The customer repays the financing at the end of each month upon receiving their salary",
+    "invoice": "• The due invoice is issued on the 28th of each month",
+    "lateApproval": "• If the financing request is approved after the 25th of the current month, the due invoice will be issued on the 28th of the following month."
+  },
+  "additionalInfo": {
+    "apply": "• To submit your application; please visit the Qaidha membership request page",
+    "prices": "• You can also view consumer product prices through the app or website",
+    "contact": "• For more information; you can visit the FAQs page, or contact us through customer service"
+  }
+}
